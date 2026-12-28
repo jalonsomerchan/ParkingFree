@@ -1,3 +1,4 @@
+import { track, completion } from "./analytics";
 import Dexie, { type Table } from "dexie";
 import { create } from "zustand";
 import { apply, decode, score, solve, type Move, type Level } from "./engine";
@@ -85,6 +86,8 @@ export function start(id: number, [code, min]: Level, free = false) {
     seconds: 0,
     free,
   };
+  if (id >= 0) track("game_start", { level: id + 1 });
+  else track("mode_training");
   set({ aim: undefined, selected: undefined, hint: undefined });
   save(run);
 }
@@ -135,6 +138,10 @@ export function slide(m: Move) {
     index: r.index + 1,
     steps: [...r.steps.slice(0, r.index + 1), t],
   });
+  if (t === "win") {
+    if (r.id >= 0) completion({ level: r.id + 1, duration_ms: r.seconds * 1000 });
+    else track("tutorial_completed");
+  }
   feedback(t === "win" ? 880 : 320);
 }
 export function history(delta: number) {
@@ -143,6 +150,7 @@ export function history(delta: number) {
   if (index < 0 || index >= r.steps.length) return;
   set({ aim: undefined, selected: undefined, hint: undefined });
   save({ ...r, index });
+  if (r.id >= 0 && delta < 0) track("undo_used", { level: r.id + 1 });
   feedback(245);
 }
 export function suggest() {
@@ -151,6 +159,7 @@ export function suggest() {
   const hint = solve(decode(r.code).cars, current(r))[0];
   set({ aim: undefined, hint, selected: hint[0] });
   save({ ...r, hints: r.hints + 1 });
+  if (r.id >= 0) track("hint_used", { level: r.id + 1 });
   feedback(610);
 }
 let audio: AudioContext | undefined;

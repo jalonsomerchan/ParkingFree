@@ -1,3 +1,4 @@
+import { track } from "./analytics";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import confetti from "canvas-confetti";
@@ -237,6 +238,7 @@ export default function App() {
   }
   function reset() {
     if (r) {
+      if (r.id >= 0) track("restart", { level: r.id + 1 });
       start(r.id, [r.code, r.min, 0], r.free);
       show("");
     }
@@ -595,7 +597,8 @@ export default function App() {
                 </p>
               </>
             )}
-            {panel === "themes" && (
+            {panel === "settings" && <p style={{fontSize: "0.8rem", lineHeight: 1.4}}>Analítica de juego: contamos aperturas, acciones y resultados agregados, además del tipo de dispositivo y navegador. No guardamos tu IP, User-Agent completo ni identificadores en la analítica, ni usamos cookies de medición. Respetamos DNT y GPC del navegador.</p>}
+{panel === "themes" && (
               <>
                 <h2>Temáticas</h2>
                 {themes.map(([name, color, edge, mark], i) => (

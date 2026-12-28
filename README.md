@@ -49,3 +49,7 @@ El identificador permanente en v1 es el índice de dificultad por 2.000 más el 
 - `src/Board.tsx` dibuja el tablero y los vehículos SVG. `src/themes.ts` configura las ocho paletas. `src/controls.ts` adapta teclado y Gamepad API. Motion anima los movimientos y Web Audio sintetiza efectos locales.
 - `npm test` ejecuta las pruebas de Vitest con IndexedDB en memoria. `npm run lint` ejecuta Oxlint.
 - Instala Chromium con `npx playwright install chromium` si falta y ejecuta `npm run test:ui`. La prueba levanta una vista previa local en el puerto 4195 y comprueba la interfaz a 390 × 844, 844 × 390 y 768 × 1024, gestos táctiles, ratón, recuperación sin red, resultados, juego libre, teclado y un mando simulado. Las capturas se escriben en /tmp/pf-*.png. La prueba no certifica el hardware de Steam Deck.
+
+## Analítica agregada
+
+Analítica de juego: contamos aperturas, acciones y resultados agregados, además del tipo de dispositivo y navegador. No guardamos tu IP, User-Agent completo ni identificadores en la analítica, ni usamos cookies de medición. Respetamos DNT y GPC del navegador. Los eventos solo se envían desde el dominio HTTPS oficial; la red o el bloqueador de privacidad nunca impiden jugar. No se mide a personas únicas.
